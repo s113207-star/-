@@ -1,0 +1,173 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #f0f2f5;
+    color: #333;
+}
+
+.game-container {
+    text-align: center;
+    background: #fff;
+    padding: 20px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+header {
+    margin-bottom: 20px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2.5em;
+    color: #1c1e21;
+}
+
+.score-container {
+    font-size: 1.2em;
+    margin-top: 10px;
+    color: #555;
+}
+
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(10, 30px);
+    grid-template-rows: repeat(10, 30px);
+    gap: 2px;
+    border: 5px solid #ddd;
+    background-color: #e9ebee;
+    width: 302px; /* 10 * 30px + 9 * 2px */
+    margin: 20px auto;
+    padding: 5px;
+    border-radius: 8px;
+}
+
+.cell {
+    width: 30px;
+    height: 30px;
+    background-color: #fdfdfd;
+    border: 1px solid #f0f0f0;
+    box-sizing: border-box;
+}
+
+.cell.filled {
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+#piece-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    margin-top: 20px;
+    height: 120px; /* Accommodate largest piece */
+}
+
+.piece {
+    display: grid;
+    cursor: grab;
+}
+
+.piece:active {
+    cursor: grabbing;
+}
+
+.piece-cell {
+    width: 25px;
+    height: 25px;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+/* Piece Colors */
+.color-1 { background-color: #3498db; } /* Blue */
+.color-2 { background-color: #e74c3c; } /* Red */
+.color-3 { background-color: #2ecc71; } /* Green */
+.color-4 { background-color: #f1c40f; } /* Yellow */
+.color-5 { background-color: #9b59b6; } /* Purple */
+.color-6 { background-color: #e67e22; } /* Orange */
+.color-7 { background-color: #1abc9c; } /* Turquoise */
+
+#game-over-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+#game-over-modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px 50px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+#restart-button {
+    margin-top: 15px;
+    padding: 12px 25px;
+    font-size: 1em;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    background-color: #3498db;
+    color: white;
+    transition: background-color 0.3s;
+}
+
+#restart-button:hover {
+    background-color: #2980b9;
+}
+
+.cell.preview-valid {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 2px;
+}
+
+.cell.preview-invalid {
+    background-color: rgba(231, 76, 60, 0.5); /* Semi-transparent red */
+    border-radius: 2px;
+}
+
+@keyframes flash-and-fade {
+  0% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  50% {
+    background-color: #fff;
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+}
+
+.cell.clearing {
+  animation: flash-and-fade 0.4s ease-out forwards;
+}
+
+.piece.dragging {
+    position: absolute;
+    z-index: 1000;
+    pointer-events: none; /* So it doesn't block mouse events on the grid */
+}
+
+.piece.ghost {
+    opacity: 0.3;
+    cursor: grabbing;
+}

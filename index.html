@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>方塊益智拼圖</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>方塊益智拼圖</h1>
+            <div class="score-container">
+                得分: <span id="score">0</span>
+            </div>
+        </header>
+        <div id="game-board"></div>
+        <div id="piece-container"></div>
+        <div id="game-over-modal" class="hidden">
+            <div class="modal-content">
+                <h2>遊戲結束</h2>
+                <p>最終得分: <span id="final-score">0</span></p>
+                <button id="restart-button">重新開始</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
